@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏 · 再访收藏夹</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            background-color: #f7f4ef;
+            color: #2e2a24;
+            line-height: 1.65;
+            padding: 2rem 1rem;
+        }
+
+        .page {
+            max-width: 980px;
+            margin: 0 auto;
+            background-color: #fcfaf7;
+            border-radius: 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            padding: 2.2rem 2rem 3rem;
+        }
+
+        /* hero 卡片区 */
+        .hero-card {
+            background: #f0ebe2;
+            border-radius: 24px;
+            padding: 2.8rem 2rem 2.2rem;
+            margin-bottom: 2.8rem;
+            text-align: center;
+            border: 1px solid #e5ddd1;
+        }
+
+        .hero-card h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #2b231c;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero-card .sub {
+            font-size: 1.1rem;
+            color: #5a4e40;
+            max-width: 480px;
+            margin: 0.5rem auto 0;
+            border-top: 1px solid #d6cdbc;
+            padding-top: 1rem;
+        }
+
+        .hero-card .sub a {
+            color: #876b4e;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #b7a692;
+            transition: border-color 0.2s;
+        }
+
+        .hero-card .sub a:hover {
+            border-bottom-color: #876b4e;
+        }
+
+        /* 用途卡片网格 */
+        .purpose-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2.2rem 0 2.8rem;
+        }
+
+        .purpose-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.6rem 1.4rem;
+            border: 1px solid #e2d9cb;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .purpose-card:hover {
+            border-color: #cbbaaa;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+        }
+
+        .purpose-card h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #3f352b;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .purpose-card p {
+            font-size: 0.95rem;
+            color: #4f453b;
+        }
+
+        .purpose-card .badge {
+            display: inline-block;
+            background: #eae2d4;
+            color: #3f352b;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+            margin-top: 0.8rem;
+        }
+
+        /* 适合人群——引用块风格 */
+        .audience-block {
+            background: #ede8df;
+            border-left: 6px solid #b9a993;
+            border-radius: 0 20px 20px 0;
+            padding: 1.8rem 2rem 1.6rem;
+            margin-bottom: 2.6rem;
+        }
+
+        .audience-block h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #2b231c;
+            margin-bottom: 1rem;
+        }
+
+        .audience-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.2rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .audience-tags li {
+            background: #faf7f2;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: #3f352b;
+            border: 1px solid #d6cdbc;
+        }
+
+        .audience-tags li::before {
+            content: "·";
+            color: #9b8a76;
+            margin-right: 0.3rem;
+            font-weight: 700;
+        }
+
+        /* 自然链接段落 */
+        .link-paragraph {
+            background: #faf7f1;
+            border-radius: 20px;
+            padding: 1.8rem 2rem;
+            margin: 2.2rem 0 2rem;
+            border: 1px solid #e8dfd1;
+        }
+
+        .link-paragraph p {
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .link-paragraph p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .link-paragraph a {
+            color: #7d664b;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            text-decoration-color: #cbb9a2;
+            font-weight: 500;
+        }
+
+        .link-paragraph a:hover {
+            color: #4f3d2b;
+            text-decoration-color: #4f3d2b;
+        }
+
+        /* 提示框 / 附注 */
+        .note-box {
+            background: #eae3d6;
+            border-radius: 18px;
+            padding: 1.4rem 1.8rem;
+            margin: 2.4rem 0 1.6rem;
+            border: 1px solid #d6cbb8;
+            display: flex;
+            gap: 0.6rem 1.2rem;
+            flex-wrap: wrap;
+            align-items: baseline;
+        }
+
+        .note-box .label {
+            font-weight: 500;
+            color: #2b231c;
+            font-size: 0.9rem;
+            background: #f6f0e7;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+
+        .note-box p {
+            font-size: 0.95rem;
+            color: #3f352b;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .note-box p a {
+            color: #7d664b;
+            text-decoration: underline;
+            text-decoration-color: #bfae99;
+        }
+
+        /* faq 摘要 */
+        .faq-mini {
+            margin: 2rem 0 0.8rem;
+            border-top: 2px solid #ede6db;
+            padding-top: 1.8rem;
+        }
+
+        .faq-mini h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #2b231c;
+            margin-bottom: 0.8rem;
+        }
+
+        .faq-item {
+            display: flex;
+            gap: 0.8rem 1.2rem;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #e8dfd1;
+            flex-wrap: wrap;
+        }
+
+        .faq-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .faq-item strong {
+            font-weight: 500;
+            color: #4f453b;
+            min-width: 5rem;
+            font-size: 0.95rem;
+        }
+
+        .faq-item span {
+            color: #3f352b;
+            font-size: 0.95rem;
+        }
+
+        .faq-item span a {
+            color: #7d664b;
+            text-decoration: underline;
+            text-decoration-color: #c2b29e;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e5ddd1;
+            margin: 2rem 0 1.2rem;
+        }
+
+        .footer-note {
+            font-size: 0.85rem;
+            color: #7b7166;
+            text-align: center;
+            margin-top: 2.2rem;
+            letter-spacing: 0.2px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            .page {
+                padding: 1.5rem 1rem 2rem;
+            }
+
+            .hero-card {
+                padding: 2rem 1rem 1.6rem;
+            }
+
+            .hero-card h1 {
+                font-size: 2rem;
+            }
+
+            .purpose-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .audience-block {
+                padding: 1.4rem 1.2rem;
+            }
+
+            .link-paragraph {
+                padding: 1.4rem 1.2rem;
+            }
+
+            .note-box {
+                padding: 1.2rem 1rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .faq-item {
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero 卡片：主视觉 -->
+    <div class="hero-card">
+        <h1>再访 · 爱游戏</h1>
+        <div class="sub">
+            收藏夹里总有一个角落留给它 —— <a href="https://webcn-aiyouxi.com.cn">爱游戏</a> 持续生长，值得一次次回来
+        </div>
+    </div>
+
+    <!-- 用途卡片：两个主要场景 -->
+    <div class="purpose-grid">
+        <div class="purpose-card">
+            <h3>📌 日常游艺 · 随取随用</h3>
+            <p>不需要安装、不占空间，打开浏览器就能进入状态。无论是午休间隙还是通勤路上，<a href="https://webcn-aiyouxi.com.cn" style="text-decoration: underline; text-underline-offset: 2px; color: #7d664b;">爱游戏</a> 都像一本翻不完的杂集。</p>
+            <span class="badge">轻量 · 即开即玩</span>
+        </div>
+        <div class="purpose-card">
+            <h3>📂 收藏价值 · 长期关注</h3>
+            <p>内容不定期更新，老页面也保留着。适合放进书签栏，隔段时间回来看看有什么新变化。常驻用户往往能发现一些隐藏细节。</p>
+            <span class="badge">持续迭代 · 非一次性</span>
+        </div>
+    </div>
+
+    <!-- 适合人群——引用块风格 -->
+    <div class="audience-block">
+        <h2>经常回来的人</h2>
+        <ul class="audience-tags">
+            <li>想要快速切换心情的浏览者</li>
+            <li>喜欢在固定站点发现新内容的人</li>
+            <li>对简洁界面有好感的玩家</li>
+            <li>习惯把优质站点加入收藏夹的整理控</li>
+            <li>偶尔路过、但总被某个细节留住的路人</li>
+        </ul>
+    </div>
+
+    <!-- 自然链接段落：围绕“再访 / 收藏” -->
+    <div class="link-paragraph">
+        <p>第一次打开 <a href="https://webcn-aiyouxi.com.cn">爱游戏</a> 可能是偶然，但第二次、第三次往往就是刻意为之了。很多人会把链接保留在浏览器的书签栏或笔记软件里，作为一种“日常可回访”的标记。</p>
+        <p>站点本身并不喧哗，没有弹窗催促，也没有夸张标语。它的存在更像一个安静的角落：你记得它，它就一直在那里。如果你也喜欢这种不打扰的陪伴感，不妨把 <a href="https://webcn-aiyouxi.com.cn">爱游戏</a> 收进常用收藏夹，隔段时间再回来看看。</p>
+    </div>
+
+    <!-- 提示框 / 附注 -->
+    <div class="note-box">
+        <span class="label">💡 顺便一提</span>
+        <p>如果你之前来过，可能会发现某些内容已经悄悄调整过了。保持关注的方式很简单：记住 <a href="https://webcn-aiyouxi.com.cn">爱游戏</a> 这个地址就好。</p>
+    </div>
+
+    <!-- FAQ 摘要（简洁） -->
+    <div class="faq-mini">
+        <h3>几个常见疑问</h3>
+        <div class="faq-item">
+            <strong>需要注册吗？</strong>
+            <span>不需要。直接打开即可浏览，没有账号体系。</span>
+        </div>
+        <div class="faq-item">
+            <strong>内容多久更新？</strong>
+            <span>没有固定日程，但会不定期补充或调整。常回来看的人总能发现变化。</span>
+        </div>
+        <div class="faq-item">
+            <strong>有收藏建议吗？</strong>
+            <span>直接收藏 <a href="https://webcn-aiyouxi.com.cn">爱游戏</a> 到书签栏，或者记在备忘录里都可以。不需要额外工具。</span>
+        </div>
+    </div>
+
+    <hr />
+
+    <div class="footer-note">
+        —— 认真整理 · 只为回访的人 ——
+    </div>
+</div>
+</body>
+</html>
