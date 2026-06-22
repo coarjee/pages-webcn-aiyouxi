@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>米兰体育 · 信息索引与资料整理</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', sans-serif;
+      background-color: #f2f4f6;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* 导航顶部 */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      padding: 16px 28px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e9edf2;
+      margin-bottom: 40px;
+    }
+
+    .site-logo {
+      font-weight: 600;
+      font-size: 1.4rem;
+      letter-spacing: 0.3px;
+      color: #0b1e33;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-size: 0.95rem;
+      padding: 6px 4px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #2563eb;
+      color: #0f172a;
+    }
+
+    /* Hero / 段落 */
+    .hero-section {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 40px 32px 36px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 36px;
+    }
+
+    .hero-section h1 {
+      font-size: 2.1rem;
+      font-weight: 550;
+      letter-spacing: -0.3px;
+      margin-bottom: 18px;
+      color: #0c1f33;
+    }
+
+    .hero-section p {
+      max-width: 680px;
+      color: #334155;
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+
+    .hero-section .intro-highlight {
+      background: #f8fafc;
+      padding: 14px 20px;
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      margin: 24px 0 8px;
+      font-size: 0.97rem;
+    }
+
+    /* 三个场景卡片 */
+    .scenes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .scene-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 20px 24px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .scene-card:hover {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .scene-card h3 {
+      font-size: 1.2rem;
+      font-weight: 540;
+      margin-bottom: 12px;
+      color: #0a1e30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scene-card p {
+      color: #3b4a5e;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .scene-card .card-meta {
+      font-size: 0.85rem;
+      color: #6b7a8e;
+      margin-top: 16px;
+      border-top: 1px solid #eff2f6;
+      padding-top: 12px;
+    }
+
+    /* 常见说明 / FAQ 摘要 */
+    .faq-summary {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 36px;
+    }
+
+    .faq-summary h2 {
+      font-size: 1.5rem;
+      font-weight: 520;
+      margin-bottom: 20px;
+      color: #0b1f32;
+    }
+
+    .faq-item {
+      margin-bottom: 20px;
+    }
+
+    .faq-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-question {
+      font-weight: 540;
+      color: #1e293b;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .faq-answer {
+      color: #475569;
+      padding-left: 6px;
+      border-left: 2px solid #dbe1e8;
+      padding-left: 16px;
+      font-size: 0.95rem;
+    }
+
+    .faq-answer a {
+      color: #1e4f8a;
+      text-decoration: none;
+      border-bottom: 1px dashed #94a3b8;
+    }
+
+    .faq-answer a:hover {
+      border-bottom-color: #1e293b;
+    }
+
+    .info-footnote {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px 28px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+      color: #4b5a6f;
+      line-height: 1.7;
+    }
+
+    .info-footnote strong {
+      color: #0b1f33;
+    }
+
+    @media (max-width: 750px) {
+      .nav-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 20px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .hero-section h1 {
+        font-size: 1.6rem;
+      }
+
+      .scenes-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .hero-section {
+        padding: 28px 18px;
+      }
+
+      .faq-summary {
+        padding: 24px 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      .nav-bar {
+        padding: 14px 16px;
+      }
+
+      .hero-section {
+        padding: 24px 14px;
+      }
+
+      .scene-card {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- 顶部导航 -->
+  <nav class="nav-bar">
+    <span class="site-logo">米兰体育 · 索引</span>
+    <ul class="nav-links">
+      <li><a href="#intro">核心介绍</a></li>
+      <li><a href="#scenes">场景模块</a></li>
+      <li><a href="#faq">常见说明</a></li>
+    </ul>
+  </nav>
+
+  <!-- 核心介绍区域 hero -->
+  <section class="hero-section" id="intro">
+    <h1>资料整理与信息索引</h1>
+    <p>
+      从档案梳理的角度出发，围绕运动资讯、赛事动态与基础数据，
+      尝试将分散的内容整合为可查阅的记录。下面是对 <a href="https://zho-milansport.com">米兰体育</a>
+      相关内容所做的一份轻量摘要——并非完整评价，更像是一份资料集的前言。
+    </p>
+    <div class="intro-highlight">
+      ⚡ 本页所涉及内容均来源于公开信息索引，仅作整理参考，不构成任何引导或承诺。
+    </div>
+    <p style="margin-top: 18px;">
+      在资讯流动较快的领域，保持一份结构化的笔记或许能帮助回溯。
+      这里列出的几个模块分别对应不同侧重的场景，各模块之间相对独立，
+      可根据需要单独查阅。
+    </p>
+  </section>
+
+  <!-- 三个场景模块 -->
+  <section class="scenes-grid" id="scenes">
+    <div class="scene-card">
+      <h3>📋 资讯归档</h3>
+      <p>
+        将过往的一段赛事记录、运动简报以及相关文章链接按时间整理，
+        形成可翻阅的条目。适合需要快速定位信息片段的场景。
+      </p>
+      <div class="card-meta">最近补充：2025 · 三月</div>
+    </div>
+
+    <div class="scene-card">
+      <h3>🔍 数据速查</h3>
+      <p>
+        聚焦于基础数据字段：赛程、比分、排名区间以及常用术语。
+        不包含深度分析，仅提供可复制或引用的简要数字列表。
+      </p>
+      <div class="card-meta">字段来源：公开记录</div>
+    </div>
+
+    <div class="scene-card">
+      <h3>📎 关联线索</h3>
+      <p>
+        收集与主题相关的延伸链接、参考条目或补充说明，
+        帮助有兴趣的查阅者自行扩展阅读方向。每一条都标注了原始出处。
+      </p>
+      <div class="card-meta">更新频率：不定期</div>
+    </div>
+  </section>
+
+  <!-- 常见说明 ／ FAQ 摘要 -->
+  <section class="faq-summary" id="faq">
+    <h2>一些常见说明</h2>
+
+    <div class="faq-item">
+      <span class="faq-question">这份索引的定位是什么？</span>
+      <div class="faq-answer">
+        主要是为了方便回顾和条目检索，不包含个人评价或主观推荐。内容围绕 <a href="https://zho-milansport.com">米兰体育</a> 相关公开信息展开，性质类似于一份带注释的书签集。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <span class="faq-question">资料会频繁更新吗？</span>
+      <div class="faq-answer">
+        视信息源变化而定，没有固定周期。每个卡片模块都标注了最后整理时间，过期的条目会被移除或替换。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <span class="faq-question">我可以引用这里的内容吗？</span>
+      <div class="faq-answer">
+        可以。但建议同时核对原始出处，因为索引本身可能存在延迟或疏漏，引用时请自行判断准确性。
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部说明 -->
+  <div class="info-footnote">
+    <strong>关于本页</strong> · 从资料整理和信息索引出发，以轻量导航结构呈现三个独立模块。
+    所有引用均指向外部公开资源，其中包含指向 <a href="https://zho-milansport.com">米兰体育</a> 的链接。
+    页面内容不构成任何形式的保证或建议，仅作为个人笔记风格的记录。
+  </div>
+</div>
+</body>
+</html>
